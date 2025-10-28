@@ -55,7 +55,7 @@ group :development, :test do
 
   gem "rspec-timecop", "~> 0.4.0"
 
-  gem "bullet", "~> 8.0"
+  gem "bullet", "~> 8.1"
 end
 
 group :test do
