@@ -1,0 +1,529 @@
+openapi: 3.0.0
+info:
+  version: '1.0.0'
+  title: 'Backup API'
+servers:
+  - description: Public URL
+    url: https://api.{cpv_domain}.io/api/backup
+    variables:
+      cpv_domain:
+        default: dcz.lab.icdc.io
+  - description: Local development URL
+    url: http://localhost:3000/api
+tags:
+  - name: Namespaces
+  - name: Storage
+  - name: Schedules
+  - name: Jobs
+  - name: Backups
+  - name: Restores
+  - name: Options
+security:
+  - JWT: []
+  - AuthGroup: []
+paths:
+  /v1/namespaces:
+    post:
+      operationId: namespaces.create
+      tags: [Namespaces, Private]
+      summary: 'Register a new namespace'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NamespaceWithQuotas'
+      responses:
+        '200':
+          description: 'Success'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Namespace'
+  /v1/providers:
+    post:
+      operationId: providers.create
+      tags: [Providers, Private]
+      summary: Create a new ems provider
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Provider'
+      responses:
+        '200':
+          description: 'Success'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Provider'
+    get:
+      operationId: providers.list
+      tags: [Providers]
+      summary: List of available ems providers
+      responses:
+        '200':
+          description: 'Success'
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Provider'
+  /v1/storages:
+    post:
+      operationId: storages.create
+      tags: [Storage]
+      summary: Add a new backup storage
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Storage'
+      responses:
+        '200':
+          description: 'Success'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Storage'
+    get:
+      operationId: storagest.list
+      tags: [Storage]
+      summary: List of available storages
+      responses:
+        '200':
+          description: 'Success'
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Storage'
+  /v1/storages/{id}:
+    get:
+      operationId: storages.get
+      tags: [Storage]
+      summary: Get backup storage
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: integer
+            example: 3
+      responses:
+        '200':
+          description: 'Success'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Storage'
+    put:
+      operationId: storages.update
+      tags: [Storage]
+      summary: Update backup storage
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: integer
+            example: 3
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Storage'
+      responses:
+        '200':
+          description: 'Success'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Storage'
+    delete:
+      operationId: storages.delete
+      tags: [Storage]
+      summary: Delete backup storage
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: integer
+            example: 3
+      responses:
+        '204':
+          description: 'No content'
+          content:
+            application/json: {}
+  /v1/schedules:
+    post:
+      operationId: schedules.create
+      tags: [Schedules]
+      summary: Add a new job schedule
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ScheduleCreate'
+      responses:
+        '200':
+          description: 'Success'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Schedule'
+    get:
+      operationId: schedules.list
+      tags: [Schedules]
+      summary: List of schedules
+      responses:
+        '200':
+          description: 'Success'
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Schedule'
+  /v1/schedules/{id}:
+    get:
+      operationId: schedules.show
+      tags: [Schedules]
+      summary: Get schedule
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            example: 16
+      responses:
+        '200':
+          description: 'Success'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Schedule'
+    put:
+      operationId: schedules.update
+      tags: [Schedules]
+      summary: Update schedule
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            example: 16
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Schedule'
+      responses:
+        '200':
+          description: 'Success'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Schedule'
+    delete:
+      operationId: schedules.delete
+      tags: [Schedules]
+      summary: Delete a schedule
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            example: 16
+      responses:
+        '204':
+          description: 'No content'
+          content:
+            application/json: {}
+  /v1/jobs:
+    get:
+      operationId: jobs.list
+      tags: [Jobs]
+      summary: List of jobs
+      responses:
+        '200':
+          description: 'Success'
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Job'
+  /options/compute-instances:
+    get:
+      operationId: options.compute-instances.list
+      tags: [Options]
+      summary: List of compute instances
+      responses:
+        '200':
+          description: 'Success'
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ComputeInstance'
+components:
+  schemas:
+    Namespace:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 3
+          readOnly: true
+        name:
+          type: string
+          example: devel
+    NamespaceWithQuotas:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 3
+          readOnly: true
+        name:
+          type: string
+          example: devel
+        quotas_attributes:
+          type: array
+          items:
+            type: object
+            properties:
+              metric:
+                type: string
+                example: storages.size
+              value:
+                type: number
+                example: 9.5
+        limits_attributes:
+          type: array
+          items:
+            type: object
+            properties:
+              metric:
+                type: string
+                example: storages.size
+              value:
+                type: number
+                example: 100
+    Provider:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 5
+          readOnly: true
+        name:
+          type: string
+          example: 'ovirt-dcz'
+        type:
+          type: string
+          example: oVirt
+        endpoint:
+          type: string
+          example: 'http://ovirt-endpoint/api'
+          writeOnly: true
+        username:
+          type: string
+          example: username
+          writeOnly: true
+        password:
+          type: string
+          example: password
+          writeOnly: true
+    Storage:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 2
+          readOnly: true
+        namespace_id:
+          type: integer
+          example: 1
+          readOnly: true
+        user_id:
+          type: integer
+          example: 3
+          readOnly: true
+        name:
+          type: string
+          example: my-storage
+        description:
+          type: string
+          example: "Description"
+        type:
+          type: string
+          enum:
+            - local
+            - s3
+          example: s3
+        local_path:
+          type: string
+          description: Should be declared when selected type "local"
+          example: /mybackup1
+        s3_endpoint:
+          type: string
+          example: https://s3.icz.icdc.io
+        s3_bucket:
+          type: string
+          example: vm-backup
+        s3_access_key:
+          type: string
+          example: ACCESSKEY
+        s3_secret_key:
+          type: string
+          example: SECRETKEY
+        s3_region:
+          type: string
+          example: us-east-1
+        created_at:
+          type: string
+          format: timestamp
+          readOnly: true
+        updated_at:
+          type: string
+          format: timestamp
+          readOnly: true
+    ScheduleCreate:
+      type: object
+      properties:
+        schedule:
+          $ref: "#/components/schemas/Schedule"
+        job:
+          $ref: "#/components/schemas/Job"
+    Schedule:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+          example: 16
+        name:
+          type: string
+          example: vm-1 hourly
+        description:
+          type: string
+          example: Backup vm-1 every hour to s3
+        run_at:
+          type: string
+          format: timestamp
+          example: 2025-09-22T10:00:00Z
+        repeat:
+          type: integer
+          description: Every 60 minutes
+          example: 60
+        created_at:
+          type: string
+          format: timestamp
+          example: 2025-09-20T10:00:00Z
+          readOnly: true
+        updated_at:
+          type: string
+          format: timestamp
+          example: 2025-09-20T10:00:00Z
+          readOnly: true
+        user_id:
+          type: integer
+          example: 1
+          readOnly: true
+        namespace_id:
+          type: integer
+          example: 1
+          readOnly: true
+        template_job_id:
+          readOnly: true
+          type: integer
+          example: 1
+    Job:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 18
+          readOnly: true
+        schedule_id:
+          type: integer
+          example: 16
+          readOnly: true
+        name:
+          type: string
+        phase:
+          type: string
+        status:
+          type: string
+          example: Ok
+        instance_id:
+          type: integer
+          example: 4
+          readOnly: true
+        instance:
+          type: object
+          writeOnly: true
+          properties:
+            name:
+              type: string
+              example: vm-name
+            ovirt_ref:
+              type: string
+              example: uuid-uuid-uuid-uuid
+            compute_ref:
+              type: string
+              example: 2100000000027
+        user_id:
+          type: integer
+          example: 3
+          readOnly: true
+        namespace_id:
+          type: integer
+          example: 1
+          readOnly: true
+        storage_id:
+          type: integer
+          example: 6
+        provider_id:
+          type: integer
+          example: 1
+        created_at:
+          type: string
+          format: timestamp
+          example: 2025-09-20T10:00:00Z
+          readOnly: true
+        updated_at:
+          type: string
+          format: timestamp
+          example: 2025-09-20T10:10:00Z
+          readOnly: true
+    ComputeInstance:
+      type: object
+      properties:
+        name:
+          type: string
+          example: vm-name
+        ovirt_ref:
+          type: string
+          example: uuid-uuid-uuid-uuid
+        compute_ref:
+          type: string
+          example: 2100000000027
+
+  securitySchemes:
+    JWT:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+    AuthGroup:
+      name: x-auth-group
+      type: apiKey
+      in: header

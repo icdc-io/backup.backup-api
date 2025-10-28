@@ -1,0 +1,12 @@
+ru:
+  controllers:
+    errors:
+      messages:
+        invalid_attributes: "Неверные атрибуты"
+  activerecord:
+    errors:
+      models:
+        storage:
+          attributes:
+            storage_type:
+              inclusion: "%{value} не поддерживается"

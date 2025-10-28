@@ -1,0 +1,60 @@
+Storage:
+  operator:
+    scope: all
+  owner:
+    filters:
+      namespace_id: namespace_id
+  admin:
+    filters:
+      namespace_id: namespace_id
+  member:
+    filters:
+      namespace_id: namespace_id
+      user_id: user_id
+ComputeInstance:
+  operator:
+    scope: all
+  owner:
+    filters:
+      namespace_id: namespace_id
+  admin:
+    filers:
+      namespace_id: namespace_id
+  member:
+    filters:
+      namespace_id: namespace_id
+      user_id: user_id
+Schedule:
+  operator:
+    scope: all
+  owner:
+    filters:
+      namespace_id: namespace_id
+  admin:
+    filers:
+      namespace_id: namespace_id
+  member:
+    filters:
+      namespace_id: namespace_id
+      user_id: user_id
+Job:
+  operator:
+    scope: all
+  owner:
+    parent: Schedule
+  admin:
+    parent: Schedule
+  member:
+    parent: Schedule
+QuotaBase:
+  operator:
+    scope: all
+  owner:
+    filters:
+      namespace_id: namespace_id
+  admin:
+    filers:
+      namespace_id: namespace_id
+  member:
+    filters:
+      namespace_id: namespace_id

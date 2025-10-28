@@ -1,0 +1,58 @@
+version: "3.8"
+
+services:
+  backup-api:
+    image: backup-api:latest
+    restart: on-failure
+    command: bundle exec rails server -b 0.0.0.0
+    env_file:
+      - .env
+    ports:
+      - "3000:3000"
+    depends_on:
+      - postgresql
+      - rabbitmq
+      - redis
+
+  backup-sidekiq:
+    image: backup-api:latest
+    command: bundle exec sidekiq
+    restart: on-failure
+    env_file:
+      - .env
+    ports:
+      - "3001:3000"
+    depends_on:
+      - postgresql
+      - rabbitmq
+      - redis
+      - backup-api
+
+  postgresql:
+    image: postgres:15
+    env_file:
+      - .env
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    env_file:
+      - .env
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+volumes:
+  postgres_data:
+  rabbitmq_data:
+  redis_data:

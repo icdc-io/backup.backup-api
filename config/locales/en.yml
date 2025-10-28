@@ -1,0 +1,12 @@
+en:
+  controllers:
+    errors:
+      messages:
+        invalid_attributes: "Invalid attributes"
+  activerecord:
+    errors:
+      models:
+        storage:
+          attributes:
+            storage_type:
+              inclusion: "is %{value} unsupported"

@@ -1,0 +1,2 @@
+class Limit < QuotaBase
+end

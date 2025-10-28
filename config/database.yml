@@ -1,0 +1,17 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS")     { 5 } %>
+  host: <%= ENV.fetch("DATABASE_HOST")         { "postgresql" } %>
+  port: <%= ENV.fetch("DATABASE_PORT")         { 5432 } %>
+  username: <%= ENV.fetch("DATABASE_USER")     { nil } %>
+  password: <%= ENV.fetch("DATABASE_PASSWORD") { nil }%>
+development:
+  !!merge <<: *default
+  database: <%= ENV.fetch("DATABASE_NAME") { "backup_api_development" } %>
+test:
+  !!merge <<: *default
+  database: <%= ENV.fetch("DATABASE_NAME") { "backup_api_test" } %>
+production:
+  !!merge <<: *default
+  database: <%= ENV.fetch("DATABASE_NAME") { "backup_api_production" } %>

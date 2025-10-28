@@ -1,0 +1,106 @@
+# Omakase Ruby styling for Rails
+inherit_gem: {rubocop-rails-omakase: rubocop.yml}
+# Overwrite or add rules to create your own house style
+#
+# # Use `[a, [b, c]]` not `[ a, [ b, c ] ]`
+# Layout/SpaceInsideArrayLiteralBrackets:
+#   Enabled: false
+#
+plugins:
+  - rubocop-factory_bot
+  - rubocop-performance
+  - rubocop-rails
+  - rubocop-rspec
+  - rubocop-rspec_rails
+AllCops:
+  TargetRubyVersion: 3.2
+  SuggestExtensions: true
+  NewCops: enable
+Bundler:
+  Enabled: true
+Layout:
+  Enabled: true
+Lint:
+  Enabled: true
+Metrics:
+  Enabled: true
+Naming:
+  Enabled: true
+Performance:
+  Enabled: true
+Rails:
+  Enabled: true
+Security:
+  Enabled: true
+Style:
+  Enabled: true
+####### Layout #######
+Layout/HashAlignment:
+  EnforcedColonStyle: table
+  EnforcedHashRocketStyle: table
+Layout/IndentationConsistency:
+  Enabled: true
+  EnforcedStyle: normal
+Layout/IndentationWidth:
+  Enabled: true
+Layout/LineLength:
+  Exclude:
+    - 'config/environments/*'
+    - 'config/routes.rb'
+    - 'Gemfile'
+    - 'Rakefile'
+  AllowedPatterns:
+    - '(SELECT|INSERT|UPDATE|DELETE)'
+  Max: 140
+####### Metrics #######
+Metrics/BlockLength:
+  AllowedMethods:
+    - configure
+Metrics/ClassLength:
+  Max: 200
+Metrics/MethodLength:
+  Max: 40
+  AllowedMethods:
+    - change
+####### Naming #######
+Naming/PredicateMethod:
+  AllowedPatterns:
+    - update.*
+Naming/RescuedExceptionsVariableName:
+  PreferredName: error
+####### Rails #######
+Rails/SkipsModelValidations:
+  Enabled: false
+Rails/UniqueValidationWithoutIndex:
+  Enabled: false
+####### RSpec #######
+RSpec/ContextWording:
+  Prefixes:
+    - when
+    - with
+    - without
+    - if
+    - unless
+    - for
+RSpec/NestedGroups:
+  Enabled: false
+RSpec/ExampleLength:
+  Max: 50
+RSpec/MultipleMemoizedHelpers:
+  Enabled: false
+RSpec/MultipleExpectations:
+  Max: 10
+####### Style #######
+Style/AndOr:
+  Enabled: true
+  EnforcedStyle: always
+Style/Documentation:
+  Enabled: false
+Style/FrozenStringLiteralComment:
+  EnforcedStyle: never
+Style/HashAsLastArrayItem:
+  EnforcedStyle: no_braces
+Style/HashSyntax:
+  EnforcedShorthandSyntax: always
+Style/RescueStandardError:
+  EnforcedStyle: implicit
