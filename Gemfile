@@ -41,7 +41,7 @@ gem "rbac-ruby", "~> 2.0", require: "rbac"
 group :development, :test do
   gem "brakeman", require: false
   gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"
-  gem "rubocop-factory_bot", "~> 2.27"
+  gem "rubocop-factory_bot", "~> 2.28"
   gem "rubocop-performance", "~> 1.25"
   gem "rubocop-rails", "~> 2.31"
   gem "rubocop-rails-omakase", require: false
