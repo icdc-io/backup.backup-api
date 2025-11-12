@@ -45,7 +45,7 @@ group :development, :test do
   gem "rubocop-performance", "~> 1.25"
   gem "rubocop-rails", "~> 2.31"
   gem "rubocop-rails-omakase", require: false
-  gem "rubocop-rspec", "~> 3.5"
+  gem "rubocop-rspec", "~> 3.8"
   gem "rubocop-rspec_rails", "~> 2.31"
 
   gem "dotenv", "~> 3.1"
