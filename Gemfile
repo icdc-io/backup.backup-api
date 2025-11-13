@@ -42,7 +42,7 @@ group :development, :test do
   gem "brakeman", require: false
   gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"
   gem "rubocop-factory_bot", "~> 2.27"
-  gem "rubocop-performance", "~> 1.25"
+  gem "rubocop-performance", "~> 1.26"
   gem "rubocop-rails", "~> 2.31"
   gem "rubocop-rails-omakase", require: false
   gem "rubocop-rspec", "~> 3.5"
